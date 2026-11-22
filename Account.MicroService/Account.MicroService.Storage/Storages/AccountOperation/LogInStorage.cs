@@ -32,7 +32,5 @@ public class LogInStorage(UserManager<User> userManager, DataContext dataContext
         {
             throw new Exception("Invalid password or username");
         }
-
-
     }
 }

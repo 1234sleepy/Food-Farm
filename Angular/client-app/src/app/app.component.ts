@@ -26,7 +26,9 @@ export class AppComponent implements OnInit {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.isPath =
-          event.url.includes('admin') || event.url.includes('login');
+          event.url.includes('admin') ||
+          event.url.includes('login') ||
+          event.url.includes('register');
       });
 
     this.authService.check().subscribe();

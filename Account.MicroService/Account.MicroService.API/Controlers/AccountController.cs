@@ -29,7 +29,6 @@ public class AccountController(IMediator mediator, IConfiguration configuration)
     CancellationToken cancellationToken)
     {
         var model = await _mediator.Send(user, cancellationToken);
-
         return Ok(model);
     }
 

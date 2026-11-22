@@ -1,3 +1,6 @@
 export interface UserAuth {
-    userName: string;
+  id: string;
+  userName: string;
+  email: string;
+  role: string[];
 }

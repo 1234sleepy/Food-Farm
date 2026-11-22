@@ -24,6 +24,7 @@ public class LogInCommandHandler(ITokenService tokenService, AccountEngine.Accou
             Id = Guid.Parse(res.Id),
             Token = _tokenService.GetToken(Guid.Parse(res.Id), res.Username, res.Roles.ToList()),
             UserName = res.Username,
+            Roles = res.Roles.ToList(),
             Email = res.Email,
         }; 
     }

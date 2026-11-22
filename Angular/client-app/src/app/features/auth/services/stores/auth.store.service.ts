@@ -17,9 +17,12 @@ export class AuthStoreService {
   currentUser$ = this.currentUserSource.asObservable();
 
   login(user: UserModel) {
-    return this.api
-      .login(user)
-      .pipe(tap((usr) => this.currentUserSource.next(usr)));
+    return this.api.login(user).pipe(
+      tap((usr) => {
+        this.currentUserSource.next(usr);
+        console.log(usr);
+      }),
+    );
   }
 
   register(user: UserRegisterModel) {
