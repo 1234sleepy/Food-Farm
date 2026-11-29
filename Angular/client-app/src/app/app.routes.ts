@@ -12,34 +12,45 @@ import { LabelsTabComponent } from './features/admin-panel/labels/components/lab
 import { ImageTabComponent } from './features/admin-panel/image/components/image-tab/image-tab.component';
 import { CharacteristicsTabComponent } from './features/admin-panel/characteristics/components/characteristics-tab/characteristics-tab.component';
 import { RegisterUserComponent } from './features/auth/components/register-user/register-user.component';
+import { ProfileComponent } from './features/profile/component/profile.component';
+import { roleGuardWrapper } from './guards/isAdmin.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'main' },
   { path: 'main', component: MainComponent },
   { path: 'catalog', component: CatalogComponent },
   { path: 'cart', component: CartComponent },
-  { path: 'admin', redirectTo: 'admin/product' },
   {
-    path: 'admin/:tab',
-    component: AdminPanelComponent,
+    path: 'profile',
+    component: ProfileComponent,
     canActivate: [authGuard],
   },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterUserComponent },
   { path: 'product/:id', component: ProductComponent },
+
   {
-    path: 'admin/product/characteristics/:id',
-    component: CharacteristicsTabComponent,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'admin/product/labels/:id',
-    component: LabelsTabComponent,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'admin/image/:id',
-    component: ImageTabComponent,
-    canActivate: [authGuard],
+    path: '',
+    runGuardsAndResolvers: 'always',
+    canActivate: [authGuard, roleGuardWrapper(['Admin'])],
+    children: [
+      { path: 'admin', redirectTo: 'admin/product' },
+      {
+        path: 'admin/:tab',
+        component: AdminPanelComponent,
+      },
+      {
+        path: 'admin/product/characteristics/:id',
+        component: CharacteristicsTabComponent,
+      },
+      {
+        path: 'admin/product/labels/:id',
+        component: LabelsTabComponent,
+      },
+      {
+        path: 'admin/image/:id',
+        component: ImageTabComponent,
+      },
+    ],
   },
 ];

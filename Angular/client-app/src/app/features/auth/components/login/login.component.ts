@@ -27,7 +27,7 @@ export class LoginComponent {
     this.store.login(this.user).subscribe({
       next: (user) => {
         this.toastr.success('Login successful');
-        this.router.navigateByUrl('/admin');
+        this.router.navigateByUrl('/profile');
       },
       error: (error) => {
         this.toastr.error('Login failed');

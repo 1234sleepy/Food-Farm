@@ -18,14 +18,27 @@
             ><b>Catalog</b></a
           >
         </li>
-        <li class="nav-item">
-          <a class="nav-link text-light" routerLink="register"
-            ><b>Register</b></a
-          >
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-light" routerLink="login"><b>LogIn</b></a>
-        </li>
+        @if (!user()) {
+          <li class="nav-item">
+            <a class="nav-link text-light" routerLink="register"
+              ><b>Register</b></a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-light" routerLink="login"><b>LogIn</b></a>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <a class="nav-link text-light" routerLink="profile"
+              ><b>Profile</b></a
+            >
+          </li>
+          <li class="nav-item">
+            <button class="nav-link text-light" (click)="logout()">
+              <b>Log Out</b>
+            </button>
+          </li>
+        }
         <li class="nav-item">
           <a class="nav-link text-light" routerLink="cart">
             <svg

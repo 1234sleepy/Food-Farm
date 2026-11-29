@@ -1,22 +1,22 @@
 import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
-import { map } from 'rxjs';
+import { catchError, map, of } from 'rxjs';
 import { Toast, ToastrService } from 'ngx-toastr';
 import { AuthStoreService } from '../features/auth/services/stores/auth.store.service';
 
-export const isAdminGuard: CanActivateFn = (route, state) => {
-  const accountService = inject(AuthStoreService);
-  const toastr = inject(ToastrService);
-  const roater = inject(Router);
+export function roleGuardWrapper(roles: string[]) {
+  const guard: CanActivateFn = (route, state) => {
+    const authService = inject(AuthStoreService);
 
-  return accountService.getAuthState().pipe(
-    map((user) => {
-      if (user && user.role === 'Admin') {
-        return true;
-      } else {
-        toastr.error('You are not an admin');
-        return false;
-      }
-    }),
-  );
-};
+    return authService.getAuthState().pipe(
+      map((user) => {
+        return !!user && roles.every((role) => user.roles.includes(role));
+      }),
+      catchError((error) => {
+        return of(false);
+      }),
+    );
+  };
+
+  return guard;
+}
