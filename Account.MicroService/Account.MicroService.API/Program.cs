@@ -5,8 +5,6 @@ using Account.MicroService.Storage;
 using Account.MicroService.StorageDependencyInjection;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions { WebRootPath = "Images" });
 
@@ -22,13 +20,9 @@ builder.Services
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(opt =>
     {
-        opt.TokenValidationParameters = new()
-        {
-            ValidateIssuerSigningKey = true,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Auth:TokenKey"]!)),
-            ValidateIssuer = false,
-            ValidateAudience = false
-        };
+        opt.Authority = "http://localhost:5273";
+        opt.Audience = "api";
+        opt.RequireHttpsMetadata = false;
     });
 
 builder.Services.AddCors(c =>
@@ -40,7 +34,9 @@ builder.Services.AddCors(c =>
         .AllowAnyMethod());
 });
 
-builder.Services.AddSwaggerGen();
+//builder.Services.AddSwaggerGen();
+
+builder.Services.AddOpenApi();
 
 builder.Services.AddAuthorization();
 
@@ -48,8 +44,10 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 app.UseCors("AllowOrigin");
-app.UseSwagger();
-app.UseSwaggerUI();
+//app.UseSwagger();
+//app.UseSwaggerUI();
+
+app.MapOpenApi();
 app.UseErrorMiddleware();
 app.UseMonitoringMiddleWare();
 app.UseStaticFiles();

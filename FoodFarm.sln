@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.11.12224.323 insiders
+VisualStudioVersion = 18.11.12224.323
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
 	ProjectSection(SolutionItems) = preProject
@@ -103,6 +103,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "_Contracts", "_Contracts\_Contracts.csproj", "{9CE36DD1-7D53-4E99-BBE7-AEE0EF628805}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gateway.Domain.DependecyInjection", "Gateway\Gateway.Domain.DependecyInjection\Gateway.Domain.DependecyInjection.csproj", "{5D0238E2-4603-46C9-A5A3-CD7EC7DFFA31}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Identity.MicroService", "Identity.MicroService", "{91A2B043-D107-4414-AA16-7FF095E2B376}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Indentity.MicroService.Api", "Indentity.MicroService.Api\Indentity.MicroService.Api.csproj", "{3A1D9F78-6AB7-4051-8D08-0BBA0973A97B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -210,6 +214,10 @@ Global
 		{5D0238E2-4603-46C9-A5A3-CD7EC7DFFA31}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5D0238E2-4603-46C9-A5A3-CD7EC7DFFA31}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5D0238E2-4603-46C9-A5A3-CD7EC7DFFA31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A1D9F78-6AB7-4051-8D08-0BBA0973A97B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A1D9F78-6AB7-4051-8D08-0BBA0973A97B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A1D9F78-6AB7-4051-8D08-0BBA0973A97B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A1D9F78-6AB7-4051-8D08-0BBA0973A97B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -243,6 +251,7 @@ Global
 		{171D1215-D52A-4902-8FF8-07A992CE84C9} = {66ADEFBF-218D-4340-A0EB-4EA80070BEF0}
 		{9F059DDD-A4C6-4DBC-B400-D1BB1269909C} = {C9735B63-1A40-4C62-A4D8-D22450E87E74}
 		{5D0238E2-4603-46C9-A5A3-CD7EC7DFFA31} = {C9735B63-1A40-4C62-A4D8-D22450E87E74}
+		{3A1D9F78-6AB7-4051-8D08-0BBA0973A97B} = {91A2B043-D107-4414-AA16-7FF095E2B376}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {939246C1-8023-40BB-9831-30B209472FED}

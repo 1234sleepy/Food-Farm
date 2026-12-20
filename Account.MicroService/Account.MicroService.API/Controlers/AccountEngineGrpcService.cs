@@ -22,12 +22,12 @@ public class AccountEngineGrpcService(IMediator mediator) : AccountEngine.Accoun
     {
         try
         {
-            var command = new LogInCommand(request.Username, request.Password);
-            var model = await _mediator.Send(command);
-            var response = new LogInResponse { Id = model.Id.ToString(), Email = model.Email, Username = model.Username };
-            response.Roles.AddRange(model.Roles);
+            //var command = new LogInCommand(request.Username, request.Password);
+            //var model = await _mediator.Send(command);
+            //var response = new LogInResponse { Id = model.Id.ToString(), Email = model.Email, Username = model.Username };
+            //response.Roles.AddRange(model.Roles);
 
-            return response;
+            return new LogInResponse();
         }
         catch (Exception ex)
         {

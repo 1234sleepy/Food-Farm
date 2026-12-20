@@ -21,6 +21,10 @@
       {
         "Path": "Order.MicroService\\Order.MicroService.API\\Order.MicroService.API.csproj",
         "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "Indentity.MicroService.Api\\Indentity.MicroService.Api.csproj",
+        "Action": "StartWithoutDebugging"
       }
     ]
   }
