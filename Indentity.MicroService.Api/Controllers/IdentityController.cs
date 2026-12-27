@@ -28,7 +28,7 @@ public class IdentityController(IConfiguration configuration, SigningKeyProvider
            };
         //claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
 
-        var lifeTime = TimeSpan.FromMinutes(_configuration.GetValue("Jwt:lifeTime", 60));
+        var lifeTime = TimeSpan.FromMinutes(_configuration.GetValue("Jwt:LifeTimeMinutes", 60));
 
         var token = new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor()
         {

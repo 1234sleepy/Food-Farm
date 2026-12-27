@@ -1,6 +1,7 @@
 ﻿using Indentity.MicroService.Api.Services;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Indentity.MicroService.Api.Controllers;
 
@@ -10,7 +11,7 @@ public class WellKnownContorller(SigningKeyProvider keyProvider) : ControllerBas
     private readonly SigningKeyProvider _keyProvider = keyProvider;
 
     [HttpGet("openid-configuration")]
-    public async Task<OkObjectResult> OpenId()
+    public async Task<OkObjectResult> OpenId([FromServices]IConfiguration configuration)
     {
         var baseUrl = $"{HttpContext.Request.Scheme}://{HttpContext.Request.Host}";
 
@@ -18,6 +19,8 @@ public class WellKnownContorller(SigningKeyProvider keyProvider) : ControllerBas
         {
             jwks_uri = $"{baseUrl}/.well-known/jwks.json",
             token_endpoint = $"{baseUrl}/api/identity/issue",
+            issuer = configuration["Jwt:Issuer"],
+            id_token_signing_alg_values_supported = new[] { SecurityAlgorithms.RsaSha256 }
         });
     }
 

@@ -20,19 +20,19 @@ builder.Host.UseWolverine(opts =>
 builder.Services.AddControllers();
 builder.Services.AddDomain();
 builder.Services.AddFastEndpoints();
-//builder.Services.AddSwaggerGen(options =>
-//{
-//    options.CustomSchemaIds(type => type.FullName);
-//});
-builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.CustomSchemaIds(type => type.FullName);
+});
+//builder.Services.AddOpenApi();
 builder.Services.AddStorage(builder.Configuration.GetConnectionString("Postgres")!);
 
 var app = builder.Build();
 app.UseErrorMiddleware();
 app.UseFastEndpoints();
-//app.UseSwagger();
-//app.UseSwaggerUI();
-app.MapOpenApi();
+app.UseSwagger();
+app.UseSwaggerUI();
+//app.MapOpenApi();
 app.MapScalarApiReference();
 app.UseMonitoringMiddleWare();
 app.MapControllers();

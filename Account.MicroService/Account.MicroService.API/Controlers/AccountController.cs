@@ -46,6 +46,17 @@ public class AccountController(IMediator mediator, IConfiguration configuration)
         return Ok(res);
     }
 
+    [HttpGet("me"), Authorize]
+    public async Task<ActionResult> Me(CancellationToken cancellationToken)
+    {
+        return Ok(new
+        {
+            UserId = User.GetUserId(),
+            UserName = HttpContext.User.Identity.Name,
+            Claims = User.Claims.Select(x => new { x.Type, x.Value })
+        });
+    }
+
     [HttpDelete("logout"), Authorize]
     public ActionResult LogOut(CancellationToken cancellationToken)
     {
