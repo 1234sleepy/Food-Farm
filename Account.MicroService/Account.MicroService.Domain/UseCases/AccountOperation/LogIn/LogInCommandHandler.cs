@@ -4,11 +4,11 @@ using System.Net.Http.Json;
 
 namespace Account.MicroService.Domain.UseCases.AccountOperation.LogIn;
 
-public class LogInCommandHandler(ILogInStorage logInStorage) : IRequestHandler<LogInCommand, string>
+public class LogInCommandHandler(ILogInStorage logInStorage) : IRequestHandler<LogInCommand, AuthUserModel>
 {
     private readonly ILogInStorage _logInStorage = logInStorage;
 
-    public async Task<string> Handle(LogInCommand request, CancellationToken cancellationToken)
+    public async Task<AuthUserModel> Handle(LogInCommand request, CancellationToken cancellationToken)
     {
         await _logInStorage.LogIn(request, cancellationToken);
 
@@ -20,8 +20,16 @@ public class LogInCommandHandler(ILogInStorage logInStorage) : IRequestHandler<L
         response.EnsureSuccessStatusCode();
         var token = await response.Content.ReadFromJsonAsync<AuthResponse>();
 
+        var model = new AuthUserModel()
+        {
+            Id = user.Id,
+            Username = user.Username,
+            Token = token?.Token ?? string.Empty,
+            Roles = user.Roles,
+            Email = user.Email,
+        };
 
-        return token.Token;
+        return model;
     }
 }
 

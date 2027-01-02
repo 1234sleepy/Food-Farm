@@ -5,27 +5,27 @@ using MediatR;
 
 namespace Gateway.Domain.UseCases.AuthOperation.LogIn;
 
-public class LogInCommandHandler(ITokenService tokenService, AccountEngine.AccountEngineClient client) : IRequestHandler<LogInCommand, UserModel>
-{
-    private readonly ITokenService _tokenService = tokenService;
-    private readonly AccountEngine.AccountEngineClient _client = client;
+//public class LogInCommandHandler(ITokenService tokenService, AccountEngine.AccountEngineClient client) : IRequestHandler<LogInCommand, UserModel>
+//{
+//    private readonly ITokenService _tokenService = tokenService;
+//    private readonly AccountEngine.AccountEngineClient _client = client;
 
-    public async Task<UserModel> Handle(LogInCommand request, CancellationToken cancellationToken)
-    {
-        var res = await _client.LogInAsync(new LogInRequest 
-        {
-            Username = request.username,
-            Password = request.password
-        },
-        cancellationToken:cancellationToken);
+//    public async Task<UserModel> Handle(LogInCommand request, CancellationToken cancellationToken)
+//    {
+//        var res = await _client.LogInAsync(new LogInRequest 
+//        {
+//            Username = request.username,
+//            Password = request.password
+//        },
+//        cancellationToken:cancellationToken);
 
-        return new UserModel()
-        {
-            Id = Guid.Parse(res.Id),
-            Token = _tokenService.GetToken(Guid.Parse(res.Id), res.Username, res.Roles.ToList()),
-            UserName = res.Username,
-            Roles = res.Roles.ToList(),
-            Email = res.Email,
-        }; 
-    }
-}
+//        return new UserModel()
+//        {
+//            Id = Guid.Parse(res.Id),
+//            Token = res.Token,
+//            UserName = res.Username,
+//            Roles = res.Roles.ToList(),
+//            Email = res.Email,
+//        }; 
+//    }
+//}

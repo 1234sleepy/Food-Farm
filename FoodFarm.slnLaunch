@@ -8,11 +8,11 @@
       },
       {
         "Path": "Account.MicroService\\Account.MicroService.API\\Account.MicroService.API.csproj",
-        "Action": "StartWithoutDebugging"
+        "Action": "Start"
       },
       {
         "Path": "Gateway\\Gateway.API\\Gateway.API.csproj",
-        "Action": "StartWithoutDebugging"
+        "Action": "Start"
       },
       {
         "Path": "Cart.MicroService\\Cart.MicroService.API\\Cart.MicroService.API.csproj",

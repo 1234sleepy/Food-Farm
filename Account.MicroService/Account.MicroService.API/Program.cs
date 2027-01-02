@@ -54,8 +54,11 @@ app.UseStaticFiles();
 
 app.Use(async (context, next) =>
 {
-    context.Request.Cookies.TryGetValue("access_token", out var token);
-    context.Request.Headers.Append("Authorization", token != null ? $"Bearer {token}" : string.Empty);
+
+    //if (context.Request.Cookies.TryGetValue("access_token", out var token))
+    //{
+    //    context.Request.Headers.Append("Authorization", token != null ? $"Bearer {token}" : string.Empty);
+    //}
     await next();
 });
 
